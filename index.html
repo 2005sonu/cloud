@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carbon Footprint Tracker 🌱</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #a8e6cf, #dcedc1);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .bar-container {
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 25px;
+            margin-top: 10px;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0;
+            background: #2e7d32;
+            text-align: right;
+            padding-right: 5px;
+            color: white;
+            line-height: 25px;
+            transition: width 1s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Carbon Footprint Tracker 🌱</h1>
+
+    <div class="input-group">
+        <label>Electricity Usage (kWh/month)</label>
+        <input type="number" id="electricity" placeholder="e.g. 150">
+    </div>
+
+    <div class="input-group">
+        <label>Car Travel (km/month)</label>
+        <input type="number" id="car" placeholder="e.g. 300">
+    </div>
+
+    <div class="input-group">
+        <label>LPG Gas Usage (kg/month)</label>
+        <input type="number" id="gas" placeholder="e.g. 10">
+    </div>
+
+    <div class="input-group">
+        <label>Flights (hours/year)</label>
+        <input type="number" id="flights" placeholder="e.g. 5">
+    </div>
+
+    <div class="input-group">
+        <label>Public Transport (km/month)</label>
+        <input type="number" id="public" placeholder="e.g. 50">
+    </div>
+
+    <button onclick="calculateFootprint()">Calculate Footprint</button>
+
+    <div class="result" id="result"></div>
+    <div class="bar-container">
+        <div class="bar" id="bar"></div>
+    </div>
+</div>
+
+<script>
+    function calculateFootprint() {
+        // Get input values
+        let electricity = Number(document.getElementById("electricity").value) || 0;
+        let car = Number(document.getElementById("car").value) || 0;
+        let gas = Number(document.getElementById("gas").value) || 0;
+        let flights = Number(document.getElementById("flights").value) || 0;
+        let publicTransport = Number(document.getElementById("public").value) || 0;
+
+        // Emission factors (kg CO2)
+        let electricityEmission = electricity * 0.82;
+        let carEmission = car * 0.21;
+        let gasEmission = gas * 2.3;
+        let flightsEmission = flights * 90; // average per hour flight
+        let publicEmission = publicTransport * 0.05;
+
+        let total = electricityEmission + carEmission + gasEmission + flightsEmission + publicEmission;
+
+        // Determine level and bar color
+        let level = "";
+        let barColor = "";
+        let percentage = Math.min(total / 5000 * 100, 100); // max 5000 kg
+
+        if (total < 1000) {
+            level = "Low 🌱";
+            barColor = "#2e7d32"; // green
+        } else if (total < 3000) {
+            level = "Medium ⚠️";
+            barColor = "#fbc02d"; // yellow
+        } else {
+            level = "High 🚨";
+            barColor = "#c62828"; // red
+        }
+
+        // Show result
+        document.getElementById("result").innerHTML =
+            "Total CO₂ Emission: " + total.toFixed(2) + " kg/year<br>Level: " + level;
+
+        // Animate bar
+        let bar = document.getElementById("bar");
+        bar.style.width = percentage + "%";
+        bar.style.background = barColor;
+        bar.innerText = total.toFixed(0) + " kg";
+    }
+</script>
+
+</body>
+</html>
